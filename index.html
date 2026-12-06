@@ -20,6 +20,9 @@ body.dark .sound.active{background:#203957;border-color:#70a7ff}
 body.dark .mapbox{background:#172840}body.dark .field{border-color:var(--line)}
 .theme-toggle{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px}
 @media(max-width:650px){.theme-toggle{padding:8px 10px;font-size:11px}}
+
+.sound-player-wrap #youtubePlayerFrame iframe{display:block;width:200px;height:200px;border:0}
+@media(max-width:650px){.sound-player-wrap{grid-template-columns:1fr!important}.sound-player-wrap #youtubePlayerFrame{max-width:100%;width:100%;aspect-ratio:16/9!important}.sound-player-wrap #youtubePlayerFrame iframe,.sound-player-wrap #youtubePlayer{width:100%!important;height:100%!important;min-height:200px}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 21 4l-6.5 17-3-7.5L3 13.5Z"/><path d="m11.5 13.5 4-4"/></svg></div><div class="brandtext"><strong>STUDY FLIGHT</strong><small>FOCUS · FLY · ACHIEVE</small></div></div>
@@ -37,7 +40,18 @@ body.dark .mapbox{background:#172840}body.dark .field{border-color:var(--line)}
 <section class="view" id="airports"><div class="card"><div class="cardtitle"><div><h2>Airport explorer</h2><div class="sub">A curated starter list of major airports in Indonesia, Asia, and the world.</div></div><input id="airportSearch" class="field" placeholder="Search city or IATA..." style="max-width:220px"></div><div id="airportList"></div></div></section>
 <section class="view" id="history"><div class="card"><div class="cardtitle"><div><h2>Study history</h2><div class="sub">Your calendar keeps track of every focused day, including days with no sessions.</div></div><div class="calendar-head"><button id="prevMonth">‹</button><strong id="monthName"></strong><button id="nextMonth">›</button></div></div><div class="calendar" id="calendar"></div><div class="legend" style="margin-top:14px"><i class="heat"></i> No study <i class="heat l1"></i> Light <i class="heat l2"></i> Focused <i class="heat l3"></i> Strong <i class="heat l4"></i> Excellent</div></div><div class="card" style="margin-top:18px"><div class="cardtitle"><div><h2>Recent sessions</h2><div class="sub">Completed focus sessions saved on this device.</div></div></div><div id="historyList"></div></div></section>
 <section class="view" id="analytics"><div class="grid stats"><div class="stat"><div class="stathead">Total focus time</div><strong id="aHours">0h 00m</strong></div><div class="stat"><div class="stathead">Longest streak</div><strong id="bestStreak">0 days</strong></div><div class="stat"><div class="stathead">Days studied</div><strong id="aDays">0</strong></div><div class="stat"><div class="stathead">Sessions done</div><strong id="aSessions">0</strong></div></div><div class="card"><div class="cardtitle"><div><h2>Yearly study activity</h2><div class="sub">A year at a glance. Your history stays on this browser in this prototype.</div></div></div><div id="yearHeatmap" class="heatmap" style="grid-template-columns:repeat(26,minmax(0,1fr))"></div></div></section>
-<section class="view" id="sounds"><div class="card"><div class="cardtitle"><div><h2>Focus sounds</h2><div class="sub">Ambient soundscapes to help you settle in. Generated locally in your browser.</div></div><span class="tag">AMBIENT AUDIO</span></div><div class="grid soundgrid" id="soundGrid"><button class="sound" data-sound="rain"><span class="emoji">🌧️</span><b>Gentle rain</b><small>Soft rainfall</small></button><button class="sound" data-sound="brown"><span class="emoji">〰️</span><b>Brown noise</b><small>Deep, steady noise</small></button><button class="sound" data-sound="pink"><span class="emoji">🌸</span><b>Pink noise</b><small>Balanced noise</small></button><button class="sound" data-sound="cafe"><span class="emoji">☕</span><b>Café ambience</b><small>Soft room murmur</small></button><button class="sound" data-sound="forest"><span class="emoji">🌿</span><b>Forest</b><small>Nature-inspired</small></button><button class="sound" data-sound="ocean"><span class="emoji">🌊</span><b>Ocean waves</b><small>Slow wave wash</small></button><button class="sound" data-sound="wind"><span class="emoji">🍃</span><b>Soft wind</b><small>Gentle airy noise</small></button><button class="sound" data-sound="off"><span class="emoji">🔇</span><b>Silence</b><small>Turn sounds off</small></button></div><div style="max-width:420px;margin-top:25px"><div class="cardtitle"><b style="font-size:12px">Volume</b><span id="volumeLabel" class="sub">35%</span></div><input class="range" id="volume" type="range" min="0" max="100" value="35"><p class="sub" style="line-height:1.6;margin-top:12px">Sounds are synthesized in your browser using Web Audio. No audio files are streamed or uploaded. Start playback after selecting a sound.</p></div></div></section>
+<section class="view" id="sounds"><div class="card"><div class="cardtitle"><div><h2>Focus sounds</h2><div class="sub">Choose an ambient sound from the selected YouTube source.</div></div><span class="tag">YOUTUBE AUDIO</span></div><div class="grid soundgrid" id="soundGrid"><button class="sound" data-sound="rain"><span class="emoji">🌧️</span><b>Gentle rain</b><small>Soft rainfall</small></button><button class="sound" data-sound="brown"><span class="emoji">〰️</span><b>Brown noise</b><small>Deep, steady noise</small></button><button class="sound" data-sound="pink"><span class="emoji">🌸</span><b>Pink noise</b><small>Balanced noise</small></button><button class="sound" data-sound="cafe"><span class="emoji">☕</span><b>Café ambience</b><small>Soft room murmur</small></button><button class="sound" data-sound="forest"><span class="emoji">🌿</span><b>Forest</b><small>Nature-inspired</small></button><button class="sound" data-sound="ocean"><span class="emoji">🌊</span><b>Ocean waves</b><small>Slow wave wash</small></button><button class="sound" data-sound="wind"><span class="emoji">🍃</span><b>Soft wind</b><small>Gentle airy noise</small></button><button class="sound" data-sound="off"><span class="emoji">🔇</span><b>Silence</b><small>Turn sounds off</small></button></div>
+<div class="sound-player-wrap" style="display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:20px;align-items:center;margin-top:24px">
+  <div id="youtubePlayerFrame" style="width:100%;max-width:240px;aspect-ratio:1/1;background:#101827;border-radius:14px;overflow:hidden;display:grid;place-items:center;color:#dbe7f7;text-align:center;padding:12px"><div id="youtubePlayerPlaceholder" style="font-size:12px;line-height:1.6">Pilih salah satu suara untuk memuat pemutar YouTube.</div><div id="youtubePlayer" style="width:200px;height:200px;display:none"></div></div>
+  <div style="min-width:0">
+    <div class="cardtitle" style="margin-bottom:8px"><b style="font-size:13px" id="soundNowPlaying">Belum ada suara dipilih</b><span id="soundPlaybackStatus" class="tag">STOPPED</span></div>
+    <p class="sub" id="soundStatusMessage" style="line-height:1.6;margin:0 0 14px">Audio akan dimulai setelah kamu memilih kategori dan menekan Play.</p>
+    <div class="actions" style="justify-content:flex-start;margin-bottom:18px"><button class="primary" id="soundPlayPause" type="button" disabled>Play</button><button class="secondary" id="soundStop" type="button">Stop</button></div>
+    <div class="cardtitle"><b style="font-size:12px">Volume</b><span id="volumeLabel" class="sub">35%</span></div>
+    <input class="range" id="volume" type="range" min="0" max="100" value="35" aria-label="YouTube player volume">
+    <p class="sub" style="line-height:1.6;margin-top:12px">Pemutaran menggunakan YouTube IFrame Player resmi. Video tetap ditampilkan dalam pemutar tertanam sesuai ketentuan YouTube. Ketersediaan embed bergantung pada izin masing-masing video.</p>
+  </div>
+</div></div></section>
 <footer style="text-align:center;color:#9aa7b8;font-size:10px;padding:25px 0 10px">STUDY FLIGHT · A little progress takes you further.</footer></main></div><div class="toast" id="toast"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -53,6 +67,127 @@ function renderYear(){let y=new Date().getFullYear(),start=new Date(y,0,1);let h
 $('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
 function populateAirports(){let opts=airportData.map(a=>`<option value="${a[0]}">${a[0]} · ${a[2]}, ${a[3]}</option>`).join('');$('#fromAirport').innerHTML=opts;$('#toAirport').innerHTML=opts;$('#fromAirport').value='SUB';$('#toAirport').value='SIN';renderAirportList()}function renderAirportList(){let q=($('#airportSearch').value||'').toLowerCase();$('#airportList').innerHTML=airportData.filter(a=>a.join(' ').toLowerCase().includes(q)).map(a=>`<div class="airportrow"><div><b>${a[0]} · ${a[1]}</b><div class="sub">${a[2]}, ${a[3]}</div></div><small>${a[4].toFixed(2)}, ${a[5].toFixed(2)}</small></div>`).join('')}$('#airportSearch').oninput=renderAirportList;
 function initMap(){if(!window.L)return;map=L.map('map').setView([18,112],3);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(map);airportData.forEach(a=>L.circleMarker([a[4],a[5]],{radius:5,color:'#fff',weight:1,fillColor:'#347de2',fillOpacity:.95}).addTo(map).bindPopup(`<b>${a[0]} · ${a[2]}</b><br>${a[1]}`));showRoute()}function showRoute(){let a=airportData.find(x=>x[0]===$('#fromAirport').value),b=airportData.find(x=>x[0]===$('#toAirport').value);if(!a||!b)return;let coords=[[a[4],a[5]],[b[4],b[5]]];if(map){if(routeLine)map.removeLayer(routeLine);if(planeMarker)map.removeLayer(planeMarker);routeLine=L.polyline(coords,{color:'#347de2',weight:3,dashArray:'8 8'}).addTo(map);planeMarker=L.marker([(a[4]+b[4])/2,(a[5]+b[5])/2],{icon:L.divIcon({className:'plane-marker',html:'✈',iconSize:[25,25]})}).addTo(map);map.fitBounds(routeLine.getBounds().pad(.25))}let rad=x=>x*Math.PI/180,R=6371,lat1=rad(a[4]),lat2=rad(b[4]),dlat=rad(b[4]-a[4]),dlon=rad(b[5]-a[5]),h=Math.sin(dlat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dlon/2)**2,km=Math.round(2*R*Math.asin(Math.sqrt(h)));$('#routeInfo').innerHTML=`<div style="display:flex;justify-content:space-between;font:700 19px 'Space Grotesk';margin:12px 0"><span>${a[0]}</span><span>✈</span><span>${b[0]}</span></div><b>${a[2]} → ${b[2]}</b><p class="sub">${a[1]} to ${b[1]}</p><div class="airportrow"><span>Approx. distance</span><b>${km.toLocaleString()} km</b></div><div class="airportrow"><span>Flight estimate</span><b>${Math.floor(km/800)}h ${Math.round((km%800)/800*60)}m</b></div><span class="tag">SIMULATED ROUTE</span>`}$('#showRoute').onclick=showRoute;
-let audioCtx=null,noiseSource=null,gain=null,osc=null;function stopSound(){if(noiseSource){try{noiseSource.stop()}catch(e){}noiseSource=null}if(osc){try{osc.stop()}catch(e){}osc=null}$$('.sound').forEach(b=>b.classList.remove('active'))}function playSound(kind){stopSound();if(kind==='off')return;if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();gain=audioCtx.createGain();gain.gain.value=Number($('#volume').value)/100*.22;gain.connect(audioCtx.destination);let buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*3,audioCtx.sampleRate),out=buffer.getChannelData(0),last=0;for(let i=0;i<out.length;i++){let w=Math.random()*2-1;if(kind==='brown'){last=(last+.02*w)/1.02;out[i]=last*3.5}else if(kind==='pink'){last=.96*last+.04*w;out[i]=last*2.5}else{out[i]=w*(kind==='rain'?.28:.16)}}noiseSource=audioCtx.createBufferSource();noiseSource.buffer=buffer;noiseSource.loop=true;let filter=audioCtx.createBiquadFilter();filter.type=kind==='rain'?'lowpass':'lowpass';filter.frequency.value=kind==='rain'?1800:kind==='cafe'?650:kind==='forest'?1200:kind==='ocean'?450:kind==='wind'?800:900;noiseSource.connect(filter);filter.connect(gain);noiseSource.start();if(kind==='cafe'||kind==='forest'||kind==='ocean'){osc=audioCtx.createOscillator();let g2=audioCtx.createGain();osc.type='sine';osc.frequency.value=kind==='ocean'?85:kind==='forest'?220:145;g2.gain.value=.018;osc.connect(g2);g2.connect(gain);osc.start()}let btn=$(`[data-sound="${kind}"]`);if(btn)btn.classList.add('active')}$$('.sound').forEach(b=>b.onclick=()=>playSound(b.dataset.sound));$('#volume').oninput=()=>{if(gain)gain.gain.value=Number($('#volume').value)/100*.22;$('#volumeLabel').textContent=$('#volume').value+'%'};
+
+const soundSources={
+  rain:{id:'mPZkdNFkNps',name:'Gentle rain'},
+  brown:{id:'RqzGzwTY-6w',name:'Brown noise'},
+  pink:{id:'bIjlfqPDTjY',name:'Pink noise'},
+  cafe:{id:'Xdd5B5bbZWg',name:'Café ambience'},
+  forest:{id:'29XymHesxa0',name:'Forest'},
+  ocean:{id:'PfQWMrLO3hQ',name:'Ocean waves'},
+  wind:{id:'ObfJ9OYME-s',name:'Soft wind'}
+};
+let ytPlayer=null,ytApiReady=false,selectedSound=null,pendingSound=null,playerReady=false;
+const soundNames={...Object.fromEntries(Object.entries(soundSources).map(([k,v])=>[k,v.name])),off:'Silence'};
+function setSoundStatus(status,message){
+  const statusEl=$('#soundPlaybackStatus'),messageEl=$('#soundStatusMessage');
+  if(statusEl)statusEl.textContent=status;
+  if(messageEl)messageEl.textContent=message;
+}
+function markSoundSelected(kind){
+  $$('.sound').forEach(b=>b.classList.toggle('active',b.dataset.sound===kind));
+  $('#soundNowPlaying').textContent=soundNames[kind]||'Belum ada suara dipilih';
+}
+function stopYouTubeSound(clearSelection=true){
+  if(ytPlayer&&playerReady){try{ytPlayer.stopVideo();}catch(e){}}
+  pendingSound=null;
+  if(clearSelection){selectedSound=null;markSoundSelected(null);$('#soundNowPlaying').textContent='Belum ada suara dipilih';}
+  $('#soundPlayPause').textContent='Play';
+  $('#soundPlayPause').disabled=true;
+  setSoundStatus('STOPPED','Tidak ada audio yang sedang diputar.');
+  $('#youtubePlayerPlaceholder').style.display='block';
+  $('#youtubePlayerPlaceholder').textContent='Pilih salah satu suara untuk memuat pemutar YouTube.';
+  $('#youtubePlayer').style.display='none';
+}
+function handleYouTubeError(code){
+  const messages={
+    2:'ID video tidak valid. Periksa tautan YouTube untuk kategori ini.',
+    5:'Video tidak dapat diputar pada pemutar HTML5.',
+    100:'Video tidak ditemukan, dihapus, atau dibuat privat.',
+    101:'Pemilik video tidak mengizinkan pemutaran melalui embed.',
+    150:'Pemilik video tidak mengizinkan pemutaran melalui embed.',
+    153:'YouTube tidak menerima identitas pemutar yang diperlukan. Coba buka aplikasi melalui alamat web yang valid.'
+  };
+  $('#soundPlayPause').disabled=true;
+  $('#soundPlayPause').textContent='Play';
+  setSoundStatus('UNAVAILABLE',messages[code]||('YouTube player error: '+code+'.'));
+}
+function onYouTubePlayerReady(){
+  playerReady=true;
+  ytPlayer.setVolume(Number($('#volume').value));
+  $('#soundPlayPause').textContent='Play';
+  $('#soundPlayPause').disabled=false;
+  setSoundStatus('READY','Sumber YouTube siap. Tekan Play untuk mulai memutar.');
+  if(pendingSound){const id=pendingSound;pendingSound=null;loadSound(id);}
+}
+function onYouTubeStateChange(event){
+  if(!ytPlayer)return;
+  if(event.data===YT.PlayerState.PLAYING){
+    $('#soundPlayPause').textContent='Pause';
+    $('#soundPlayPause').disabled=false;
+    setSoundStatus('PLAYING','Sedang memutar '+(soundNames[selectedSound]||'audio')+'.');
+  }else if(event.data===YT.PlayerState.PAUSED){
+    $('#soundPlayPause').textContent='Play';
+    $('#soundPlayPause').disabled=false;
+    setSoundStatus('PAUSED','Pemutaran dijeda.');
+  }else if(event.data===YT.PlayerState.ENDED){
+    $('#soundPlayPause').textContent='Play';
+    $('#soundPlayPause').disabled=false;
+    setSoundStatus('FINISHED','Video selesai diputar. Tekan Play untuk memutarnya kembali.');
+  }else if(event.data===YT.PlayerState.BUFFERING){
+    setSoundStatus('LOADING','Sedang memuat audio dari YouTube…');
+  }else if(event.data===YT.PlayerState.CUED){
+    $('#soundPlayPause').disabled=false;
+    setSoundStatus('READY','Sumber siap. Tekan Play untuk mulai memutar.');
+  }
+}
+function onYouTubeApiError(event){handleYouTubeError(event.data);}
+function loadSound(kind){
+  if(kind==='off'){stopYouTubeSound(true);return;}
+  const source=soundSources[kind];if(!source)return;
+  selectedSound=kind;markSoundSelected(kind);
+  $('#youtubePlayerPlaceholder').style.display='none';
+  $('#youtubePlayer').style.display='block';
+  $('#soundPlayPause').disabled=true;
+  $('#soundPlayPause').textContent='Loading…';
+  setSoundStatus('LOADING','Memuat video YouTube untuk '+source.name+'.');
+  if(!ytApiReady){pendingSound=kind;return;}
+  if(!ytPlayer){
+    ytPlayer=new YT.Player('youtubePlayer',{
+      width:'200',height:'200',videoId:source.id,
+      playerVars:{autoplay:0,controls:1,disablekb:0,fs:1,playsinline:1,rel:0,iv_load_policy:3},
+      events:{onReady:()=>{onYouTubePlayerReady();},onStateChange:onYouTubeStateChange,onError:onYouTubeApiError}
+    });
+    return;
+  }
+  if(playerReady){
+    ytPlayer.stopVideo();
+    ytPlayer.loadVideoById({videoId:source.id});
+    ytPlayer.setVolume(Number($('#volume').value));
+  }
+}
+function playSelectedSound(){
+  if(!selectedSound){toast('Pilih kategori suara terlebih dahulu.');return;}
+  if(!ytApiReady||!playerReady||!ytPlayer){toast('YouTube player masih dimuat. Coba lagi sebentar.');return;}
+  const state=ytPlayer.getPlayerState();
+  if(state===YT.PlayerState.PLAYING){ytPlayer.pauseVideo();return;}
+  if(state===YT.PlayerState.PAUSED||state===YT.PlayerState.CUED){ytPlayer.playVideo();return;}
+  ytPlayer.loadVideoById({videoId:soundSources[selectedSound].id});
+  ytPlayer.setVolume(Number($('#volume').value));
+}
+function onYouTubeIframeAPIReady(){ytApiReady=true;if(pendingSound){const kind=pendingSound;pendingSound=null;loadSound(kind);}}
+window.onYouTubeIframeAPIReady=onYouTubeIframeAPIReady;
+$$('.sound').forEach(b=>b.onclick=()=>loadSound(b.dataset.sound));
+$('#soundPlayPause').onclick=playSelectedSound;
+$('#soundStop').onclick=()=>stopYouTubeSound(true);
+$('#volume').oninput=()=>{
+  $('#volumeLabel').textContent=$('#volume').value+'%';
+  if(ytPlayer&&playerReady)ytPlayer.setVolume(Number($('#volume').value));
+};
+const ytApiScript=document.createElement('script');
+ytApiScript.src='https://www.youtube.com/iframe_api';
+ytApiScript.async=true;
+document.head.appendChild(ytApiScript);
+
 const titles={dashboard:'Good day. Ready for takeoff?',pomodoro:'Find your focus rhythm.',radar:'Explore the skies.',airports:'Choose your next destination.',history:'Every day tells a story.',analytics:'Your progress, at a glance.',sounds:'Set the mood for focus.'};function goto(v){$$('.view').forEach(x=>x.classList.toggle('active',x.id===v));$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#pageTitle').textContent=titles[v]||'Study Flight';if(v==='radar'&&map)setTimeout(()=>map.invalidateSize(),100)}$$('.nav button').forEach(b=>b.onclick=()=>goto(b.dataset.view));$$('[data-goto]').forEach(b=>b.onclick=()=>goto(b.dataset.goto));$('#todayLabel').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();$('#focusLen').value=data.settings.focus;$('#shortLen').value=data.settings.short;$('#longLen').value=data.settings.long;populateAirports();renderAll();updateTimer();initMap();
 </script></body></html>
